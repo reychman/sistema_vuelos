@@ -6,23 +6,925 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>1200</width>
+    <height>800</height>
    </rect>
   </property>
-  <property name="windowTitle">
-   <string>MainWindow</string>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>700</height>
+   </size>
   </property>
-  <widget class="QWidget" name="centralwidget"/>
+  <property name="windowTitle">
+   <string>Sistema de Gestión de Vuelos</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #f5f5f5;
+}
+QTabWidget::pane {
+    border: 1px solid #c0c0c0;
+    background-color: white;
+}
+QTabBar::tab {
+    background-color: #e0e0e0;
+    padding: 8px 16px;
+    margin-right: 2px;
+}
+QTabBar::tab:selected {
+    background-color: #4CAF50;
+    color: white;
+}
+QPushButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #45a049;
+}
+QPushButton:pressed {
+    background-color: #3d8b40;
+}
+QLineEdit, QComboBox, QDateEdit, QTimeEdit, QTextEdit {
+    padding: 6px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QTimeEdit:focus {
+    border-color: #4CAF50;
+}
+QTableWidget {
+    gridline-color: #ddd;
+    background-color: white;
+    alternate-background-color: #f9f9f9;
+}
+QHeaderView::section {
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px;
+    border: none;
+    font-weight: bold;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layoutPrincipal">
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="frameTitulo">
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>80</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame {
+    background-color: #2E7D32;
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QHBoxLayout" name="layoutTitulo">
+       <item>
+        <widget class="QLabel" name="labelTitulo">
+         <property name="styleSheet">
+          <string notr="true">color: white;
+font-size: 24px;
+font-weight: bold;
+padding: 15px;</string>
+         </property>
+         <property name="text">
+          <string>✈️ SISTEMA DE GESTIÓN DE VUELOS</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabInicio">
+       <attribute name="title">
+        <string>🏠 Inicio</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutInicio">
+        <property name="spacing">
+         <number>20</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="frameBienvenida">
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>120</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QFrame {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #4CAF50, stop:1 #81C784);
+    color: white;
+    border-radius: 12px;
+    margin: 10px;
+}</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::StyledPanel</enum>
+          </property>
+          <layout class="QVBoxLayout" name="layoutBienvenida">
+           <item>
+            <widget class="QLabel" name="labelBienvenida">
+             <property name="styleSheet">
+              <string notr="true">font-size: 20px; font-weight: bold; color: white;</string>
+             </property>
+             <property name="text">
+              <string>¡Bienvenido al Sistema de Gestión de Vuelos!</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelDescripcion">
+             <property name="styleSheet">
+              <string notr="true">font-size: 14px; color: white;</string>
+             </property>
+             <property name="text">
+              <string>Gestiona usuarios, vuelos y reservas de manera eficiente</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="frameStats">
+          <layout class="QHBoxLayout" name="layoutStats">
+           <item>
+            <widget class="QFrame" name="cardUsuarios">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>120</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QFrame {
+    background-color: #2196F3;
+    color: white;
+    border-radius: 8px;
+    margin: 5px;
+}</string>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::StyledPanel</enum>
+             </property>
+             <layout class="QVBoxLayout" name="layoutCardUsuarios">
+              <item>
+               <widget class="QLabel" name="iconoUsuarios">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 32px;</string>
+                </property>
+                <property name="text">
+                 <string>👥</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="valorUsuarios">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 24px; font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>0</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="tituloUsuarios">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 14px;</string>
+                </property>
+                <property name="text">
+                 <string>Usuarios</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="cardVuelos">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>120</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QFrame {
+    background-color: #FF9800;
+    color: white;
+    border-radius: 8px;
+    margin: 5px;
+}</string>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::StyledPanel</enum>
+             </property>
+             <layout class="QVBoxLayout" name="layoutCardVuelos">
+              <item>
+               <widget class="QLabel" name="iconoVuelos">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 32px;</string>
+                </property>
+                <property name="text">
+                 <string>✈️</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="valorVuelos">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 24px; font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>0</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="tituloVuelos">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 14px;</string>
+                </property>
+                <property name="text">
+                 <string>Vuelos</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="cardReservas">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>120</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QFrame {
+    background-color: #9C27B0;
+    color: white;
+    border-radius: 8px;
+    margin: 5px;
+}</string>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::StyledPanel</enum>
+             </property>
+             <layout class="QVBoxLayout" name="layoutCardReservas">
+              <item>
+               <widget class="QLabel" name="iconoReservas">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 32px;</string>
+                </property>
+                <property name="text">
+                 <string>📋</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="valorReservas">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 24px; font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>0</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="tituloReservas">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 14px;</string>
+                </property>
+                <property name="text">
+                 <string>Reservas</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxAcciones">
+          <property name="title">
+           <string>Acciones Rápidas</string>
+          </property>
+          <layout class="QGridLayout" name="layoutAcciones">
+           <item row="0" column="0">
+            <widget class="QPushButton" name="btnNuevoUsuario">
+             <property name="text">
+              <string>👤 Nuevo Usuario</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QPushButton" name="btnNuevoVuelo">
+             <property name="text">
+              <string>✈️ Nuevo Vuelo</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QPushButton" name="btnNuevaReserva">
+             <property name="text">
+              <string>📋 Nueva Reserva</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QPushButton" name="btnBuscarVuelos">
+             <property name="text">
+              <string>🔍 Buscar Vuelos</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabUsuarios">
+       <attribute name="title">
+        <string>👥 Usuarios</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutUsuarios">
+        <item>
+         <layout class="QHBoxLayout" name="toolbarUsuarios">
+          <item>
+           <widget class="QPushButton" name="btnAgregarUsuario">
+            <property name="text">
+             <string>➕ Agregar Usuario</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditarUsuario">
+            <property name="text">
+             <string>✏️ Editar</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEliminarUsuario">
+            <property name="styleSheet">
+             <string notr="true">background-color: #f44336;</string>
+            </property>
+            <property name="text">
+             <string>🗑️ Eliminar</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelBuscar">
+            <property name="text">
+             <string>Buscar:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="lineBuscarUsuario">
+            <property name="placeholderText">
+             <string>Buscar usuario...</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tablaUsuarios">
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string>ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Nombre Completo</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Documento</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Correo</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Teléfono</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Tipo</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabVuelos">
+       <attribute name="title">
+        <string>✈️ Vuelos</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutVuelos">
+        <item>
+         <layout class="QHBoxLayout" name="toolbarVuelos">
+          <item>
+           <widget class="QPushButton" name="btnAgregarVuelo">
+            <property name="text">
+             <string>➕ Agregar Vuelo</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditarVuelo">
+            <property name="text">
+             <string>✏️ Editar</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCambiarEstado">
+            <property name="text">
+             <string>🔄 Cambiar Estado</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelFiltroEstado">
+            <property name="text">
+             <string>Filtrar por estado:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboFiltroEstado">
+            <item>
+             <property name="text">
+              <string>Todos</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Programado</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>EnVuelo</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Cancelado</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Aterrizado</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tablaVuelos">
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string>ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Número</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Origen</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Destino</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Fecha</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Hora</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Duración</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Aerolínea</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Precio</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Estado</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabReservas">
+       <attribute name="title">
+        <string>📋 Reservas</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutReservas">
+        <item>
+         <layout class="QHBoxLayout" name="toolbarReservas">
+          <item>
+           <widget class="QPushButton" name="btnNuevaReservaTB">
+            <property name="text">
+             <string>➕ Nueva Reserva</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnVerDetalle">
+            <property name="text">
+             <string>👁️ Ver Detalle</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnCancelarReserva">
+            <property name="styleSheet">
+             <string notr="true">background-color: #f44336;</string>
+            </property>
+            <property name="text">
+             <string>❌ Cancelar</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_3">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tablaReservas">
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string>ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Usuario</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Vuelo</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Ruta</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Fecha Vuelo</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Fecha Reserva</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Clase</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Pasajeros</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Monto</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabBusqueda">
+       <attribute name="title">
+        <string>🔍 Búsqueda</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutBusqueda">
+        <item>
+         <widget class="QGroupBox" name="frameBusqueda">
+          <property name="title">
+           <string>Buscar Vuelos</string>
+          </property>
+          <layout class="QGridLayout" name="layoutForm">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelOrigen">
+             <property name="text">
+              <string>Origen:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="comboOrigen">
+             <property name="editable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="labelDestino">
+             <property name="text">
+              <string>Destino:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QComboBox" name="comboDestino">
+             <property name="editable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelFecha">
+             <property name="text">
+              <string>Fecha:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDateEdit" name="dateBusqueda">
+             <property name="calendarPopup">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2" colspan="2">
+            <widget class="QPushButton" name="btnBuscar">
+             <property name="text">
+              <string>🔍 Buscar Vuelos</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tablaResultados">
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <column>
+           <property name="text">
+            <string>Número</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Origen</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Destino</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Fecha</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Hora</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Duración</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Aerolínea</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Precio</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Reservar</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>800</width>
+     <width>1200</width>
      <height>26</height>
     </rect>
    </property>
+   <widget class="QMenu" name="menuArchivo">
+    <property name="title">
+     <string>Archivo</string>
+    </property>
+   </widget>
+   <widget class="QMenu" name="menuHerramientas">
+    <property name="title">
+     <string>Herramientas</string>
+    </property>
+   </widget>
+   <widget class="QMenu" name="menuAyuda">
+    <property name="title">
+     <string>Ayuda</string>
+    </property>
+   </widget>
+   <addaction name="menuArchivo"/>
+   <addaction name="menuHerramientas"/>
+   <addaction name="menuAyuda"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
